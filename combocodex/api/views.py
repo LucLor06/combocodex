@@ -14,9 +14,7 @@ class ComboListView(ListAPIView):
     def get_queryset(self):
         legends = self.request.query_params.getlist('legends', [])
         weapons = self.request.query_params.getlist('weapons', [])
-        print(f'getting combos for {legends} {weapons}')
         combo_data = Combo.objects.search(legends=legends, weapons=weapons, paginate=False)
-        print('Done!')
         return combo_data['combos']
 
     def list(self, request, *args, **kwargs):
@@ -25,14 +23,11 @@ class ComboListView(ListAPIView):
         queryset = self.get_queryset()
         combos = list(queryset)
 
-        print(f'Query: {time.perf_counter() - start:.3f}s', flush=True)
 
         start = time.perf_counter()
 
-        serializer = self.get_serializer(combos, many=True)
+        serializer = self.get_serializer(combos, many=True, context={'request':self.request})
         data = serializer.data
-
-        print(f'Serialization: {time.perf_counter() - start:.3f}s', flush=True)
 
         return Response(data)
 
@@ -65,7 +60,7 @@ def api_combos_random(request):
     legends = request.query_params.getlist('legends', [])
     weapons = request.query_params.getlist('weapons', [])
     combo = Combo.objects.random(legends=legends, weapons=weapons)
-    return Response({'combo': ComboSerializer(combo).data})
+    return Response({'combo': ComboSerializer(combo, context={'request': request}).data})
 
 @api_view(['POST'])
 def api_combos_upload(request):

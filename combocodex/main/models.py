@@ -149,6 +149,18 @@ class ComboManager(models.Manager):
                 guest = Guest.objects.get(username__iexact=username)
                 combos = combos.filter(guests=guest)
 
+        def parse_items(items, model):
+            parsed_items = []
+            for item in items:
+                try:
+                    int(item)
+                except(ValueError, TypeError):
+                    parsed_items.append(model.objects.get(name__iexact=item).id)
+                else:
+                    parsed_items.append(item)
+            return parsed_items
+        
+        legends = parse_items(legends, Legend)
         legend_filter = Q()
         if len(legends) == 2 and legends[0] == legends[1]:
             legend_filter = Q(legend_one=legends[0], legend_two=legends[0])
@@ -156,6 +168,7 @@ class ComboManager(models.Manager):
             for legend in legends:
                 legend_filter &= Q(legend_one=legend) | Q(legend_two=legend)
 
+        weapons = parse_items(weapons, Weapon)
         weapon_filter = Q()
         if len(weapons) == 2 and weapons[0] == weapons[1]:
             weapon_filter = Q(weapon_one=weapons[0], weapon_two=weapons[0])
@@ -181,7 +194,7 @@ class ComboManager(models.Manager):
             page = paginator.get_page(page_number)
             data.update({'combos': page.object_list, 'page': page})
 
-        data['combos'] = data['combos'].select_related('legend_one', 'weapon_one', 'legend_two', 'weapon_two').prefetch_related('users')
+        data['combos'] = data['combos'].select_related('legend_one', 'weapon_one', 'legend_two', 'weapon_two').prefetch_related('users', 'guests')
 
         return data
 
@@ -227,7 +240,7 @@ class Combo(models.Model):
         ordering = ['-id']
 
     def get_absolute_url(self):
-        return reverse('combos-combo', kwargs={'pk': self.pk})
+        return f'/combos/{self.pk}/'
 
     def get_admin_url(self):
         return reverse('admin:main_combo_change', args=[self.pk])
