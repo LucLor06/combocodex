@@ -1,4 +1,4 @@
-<div class="combo {% if combo.is_competitive %}combo--pro{% endif %}"{% if not no_view %} hx-trigger="comboviewed" hx-post="{% url 'combos-increment-view' combo.pk %}" hx-swap="none" _="
+<div class="combo"{% if not no_view %} hx-trigger="comboviewed" hx-post="{% url 'combos-increment-view' combo.pk %}" hx-swap="none" _="
 init
     set element viewed to false
 end
@@ -10,11 +10,6 @@ on play from <video/> in me
         send comboviewed to me
     end
 end"{% endif %}>
-    {% if combo.is_competitive %}
-    <div class="combo-pro-message">
-        <h3>COMPETITIVE</h3>
-    </div>
-    {% endif %}
     <div class="combo-data">
         <a draggable="false" class="combo-data__pairs" href="{{ combo.get_absolute_url }}">
             <div class="combo-data__pair">
@@ -134,11 +129,6 @@ end"{% endif %}>
                     <svg class="icon--error" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m388-212-56-56 92-92-92-92 56-56 92 92 92-92 56 56-92 92 92 92-56 56-92-92-92 92ZM200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"/></svg>
                     <p>Outdated</p>
                     <input type="checkbox" name="is_outdated" {% if combo.is_outdated %}checked{% endif %}>
-                </label>
-                <label class="button">
-                    <h3 class="text--white">COMPETITIVE</h3>
-                    <p>Competitive</p>
-                    <input type="checkbox" name="is_competitive" {% if combo.is_competitive %}checked{% endif %}>
                 </label>
                 <label class="button">
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#666666"><path d="m216-160-56-56 384-384H440v80h-80v-160h233q16 0 31 6t26 17l120 119q27 27 66 42t84 16v80q-62 0-112.5-19T718-476l-40-42-88 88 90 90-262 151-40-69 172-99-68-68-266 265Zm-96-280v-80h200v80H120ZM40-560v-80h200v80H40Zm739-80q-33 0-57-23.5T698-720q0-33 24-56.5t57-23.5q33 0 57 23.5t24 56.5q0 33-24 56.5T779-640Zm-659-40v-80h200v80H120Z"/></svg>

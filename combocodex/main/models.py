@@ -159,7 +159,7 @@ class ComboManager(models.Manager):
                 else:
                     parsed_items.append(item)
             return parsed_items
-        
+
         legends = parse_items(legends, Legend)
         legend_filter = Q()
         if len(legends) == 2 and legends[0] == legends[1]:
@@ -181,7 +181,7 @@ class ComboManager(models.Manager):
         combos = combos.filter(legend_filter & weapon_filter & kwarg_filter)
 
         if recommended_first:
-            combos = combos.order_by('-is_recommended', '-is_competitive', order_by)
+            combos = combos.order_by('-is_recommended', order_by)
         else:
             combos = combos.order_by(order_by)
 
@@ -220,7 +220,6 @@ class Combo(models.Model):
     is_outdated = models.BooleanField(default=False)
     is_map_specific = models.BooleanField(default=False)
     is_alternate_gamemode = models.BooleanField(default=False)
-    is_competitive = models.BooleanField(default=False)
     is_dodgeable = models.BooleanField(default=False)
     created_on = models.DateField(default=datetime.today)
     legend_one = models.ForeignKey('Legend', related_name='combos_one', on_delete=models.CASCADE)
@@ -310,10 +309,12 @@ class Combo(models.Model):
             self.is_verified = True
             self.save(skip_custom_logic=True)
             self.users.update(codex_coins=F('codex_coins') + Combo.CODEX_COINS)
-            try:
-                self.update_spreadsheet()
-            except:
-                pass
+            matching_combos = self.get_combos_with_matching_pairs()
+            if not matching_combos.exists():
+                try:
+                    self.update_spreadsheet()
+                except:
+                    pass
             mail = Mail.objects.create(subject='Combo Verified', type='good', content=f'Your combo {self.legend_one.name} ({self.weapon_one.name}) {self.legend_two.name} ({self.weapon_two.name}) has been verified.', link=self.get_absolute_url())
             mail.users.set(self.users.all())
             try:
@@ -321,12 +322,25 @@ class Combo(models.Model):
                 request.complete(self)
             except Request.DoesNotExist:
                 pass
-            try:
-                daily_challenge = DailyChallenge.objects.current().filter(Q(legend_one=self.legend_one, weapon_one=self.weapon_one, legend_two=self.legend_two, weapon_two=self.weapon_two) | Q(legend_one=self.legend_two, weapon_one=self.weapon_two, legend_two=self.legend_one, weapon_two=self.weapon_one)).first()
+            daily_challenge = DailyChallenge.objects.current().filter(
+                Q(
+                    legend_one=self.legend_one,
+                    weapon_one=self.weapon_one,
+                    legend_two=self.legend_two,
+                    weapon_two=self.weapon_two
+                ) | Q(
+                    legend_one=self.legend_two,
+                    weapon_one=self.weapon_two,
+                    legend_two=self.legend_one,
+                    weapon_two=self.weapon_one
+                )
+            ).first()
+
+            if daily_challenge is not None:
                 self.daily_challenge = daily_challenge
-                self.users.update(codex_coins=F('codex_coins') + DailyChallenge.CODEX_COINS)
-            except DailyChallenge.DoesNotExist:
-                pass
+                self.users.update(
+                    codex_coins=F('codex_coins') + DailyChallenge.CODEX_COINS
+                )
             self.save(skip_custom_logic=True)
             for user in self.users.all():
                 user.check_trusted()
@@ -374,34 +388,62 @@ class Combo(models.Model):
     def update_spreadsheet(self, deleting=False):
         if self.has_universal or self.is_outdated or self.has_unarmed:
             return
-        spreadsheet_path = str(BASE_DIR / 'main/templates/combos/rendered_sheet.html')
-        parser = etree.HTMLParser()
-        with open(spreadsheet_path, 'r+', encoding='utf-8') as file:
+
+        spreadsheet_path = BASE_DIR / 'main/templates/combos/rendered_sheet.html'
+        parser = etree.HTMLParser(encoding='utf-8')
+
+        cell_id_one = f'{self.legend_one.slug}-{self.weapon_one.slug}-{self.legend_two.slug}-{self.weapon_two.slug}'
+        cell_id_two = f'{self.legend_two.slug}-{self.weapon_two.slug}-{self.legend_one.slug}-{self.weapon_one.slug}'
+
+        with open(spreadsheet_path, 'r+b') as file:
             portalocker.lock(file, portalocker.LOCK_EX)
+
             tree = etree.parse(file, parser)
-            root = tree.getroot()
-            cell_id_one = f'{self.legend_one.slug}-{self.weapon_one.slug}-{self.legend_two.slug}-{self.weapon_two.slug}'
-            cell_id_two = f'{self.legend_two.slug}-{self.weapon_two.slug}-{self.legend_one.slug}-{self.weapon_one.slug}'
+
             combos = self.get_combos_with_matching_pairs(exclude_self=True)
             combo_count = combos.count()
+
             if not deleting:
                 combo_count += 1
+
             background_color = ''
+
             if combo_count > 0:
                 background_color = 'var(--color-tertriary)'
-                if combos.filter(is_recommended=True).exists() or self.is_recommended:
+
+                if (
+                    (not deleting and self.is_recommended)
+                    or combos.filter(is_recommended=True).exists()
+                ):
                     background_color = 'var(--color-primary)'
-            for cell_id in [cell_id_one, cell_id_two]:
-                cell = root.xpath(f'//a[@id="{cell_id}"]')
-                if cell:
-                    cell = cell[0]
-                    cell.set('style', f'background-color: {background_color};')
-                    cell.set('data-combo-count', str(combo_count))
-            file.seek(0)
-            file.write(etree.tostring(tree, pretty_print=True, encoding='utf-8', method='html').decode('utf-8'))
-            file.truncate()
-            file.flush()
-            os.fsync(file.fileno())
+
+            cells = tree.xpath('id($ids)', ids=f'{cell_id_one} {cell_id_two}')
+
+            style = f'background-color: {background_color};'
+            count = str(combo_count)
+            changed = False
+
+            for cell in cells:
+                if cell.get('style') != style:
+                    cell.set('style', style)
+                    changed = True
+
+                if cell.get('data-combo-count') != count:
+                    cell.set('data-combo-count', count)
+                    changed = True
+
+            if changed:
+                data = etree.tostring(
+                    tree,
+                    encoding='utf-8',
+                    method='html'
+                )
+
+                file.seek(0)
+                file.write(data)
+                file.truncate()
+                file.flush()
+
             portalocker.unlock(file)
 
     @classmethod
