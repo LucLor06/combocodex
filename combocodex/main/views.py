@@ -181,7 +181,7 @@ def combos_random(request):
 
 class ComboUpdateView(UpdateView, StaffRequiredMixin):
     model = Combo
-    fields = ['is_outdated', 'is_recommended', 'is_map_specific', 'is_competitive', 'is_dodgeable']
+    fields = ['is_outdated', 'is_recommended', 'is_map_specific', 'is_dodgeable']
 
     def form_valid(self, form):
         self.object = form.save()
