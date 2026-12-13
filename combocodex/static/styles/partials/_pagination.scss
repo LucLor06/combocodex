@@ -1,14 +1,18 @@
 .pagination {
     margin-inline: auto;
     width: clamp(340px, 70%, 1200px);
+    height: fit-content;
     position: relative;
     margin-block: .5rem;
     display: flex;
     justify-content: center;
-    gap: 1rem;
+    gap: .5rem;
+    align-items: center;
 
     .pagination__count {
-        position: absolute;
-        right: 2rem;
+        font-size: $font-size-xs;
+        margin: 0;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
     }
 }

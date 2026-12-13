@@ -1,22 +1,23 @@
 .combos {
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    gap: 2rem;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(#{'min(100%, 390px)'}, 1fr)
+    );
+    gap: 1.5rem;
 
     .combo {
-        margin-inline: unset;
-        width: clamp(22rem, 45%, 40rem);
+        width: 100%;
+        min-width: 0;
+        margin: 0;
     }
 }
-
 
 .combo {
     display: block;
     position: relative;
     border: solid 2px var(--color-secondary);
-    border-radius: 1rem;
+    border-radius: .5rem;
     overflow-y: hidden;
     margin-inline: auto;
     width: clamp(320px, 60%, 1200px);
@@ -31,7 +32,7 @@
     }
 
     .plyr {
-        border-radius: 1rem;
+        border-radius: .5rem;
     }
 
 
@@ -42,8 +43,8 @@
         position: absolute;
         width: 100%;
         bottom: 0;
-        border-bottom-right-radius: 1rem;
-        border-bottom-left-radius: 1rem;
+        border-bottom-right-radius: .5rem;
+        border-bottom-left-radius: .5rem;
         transition: transform 250ms;
         z-index: 1;
 

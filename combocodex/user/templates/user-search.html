@@ -27,24 +27,26 @@ User Search
     <h2 class="text--header">{{ user_count }} user{{ user_count|pluralize }} found</h2>
     <section>
         {% include 'partials/pagination.html' with target='#accounts-search__target' form='#accounts-search__form' %}
-        <div class="section-content users">
-            <div class="user users-info">
-                <div>
-                    <h3 class="text--center text--xs">Username</h3>
+        <div class="section-content">
+            <div class="users">
+                <div class="user users-info">
+                    <div>
+                        <h3 class="text--center text--xs">Username</h3>
+                    </div>
+                    <div>
+                        <h3 class="text--center text--xs">Combos</h3>
+                    </div>
+                    <div>
+                        <h3 class="text--center text--xs">Requests</h3>
+                    </div>
+                    <div>
+                        <h3 class="text--center text--xs">Challenges</h3>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="text--center text--xs">Combos</h3>
-                </div>
-                <div>
-                    <h3 class="text--center text--xs">Requests</h3>
-                </div>
-                <div>
-                    <h3 class="text--center text--xs">Challenges</h3>
-                </div>
+                {% for user in users %}
+                {% include 'partials/user.html' %}
+                {% endfor %}
             </div>
-            {% for user in users %}
-            {% include 'partials/user.html' %}
-            {% endfor %}
         </div>
         {% include 'partials/pagination.html' with target='#accounts-search__target' form='#accounts-search__form' %}
     </section>

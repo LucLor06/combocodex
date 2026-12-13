@@ -91,7 +91,10 @@ label.button:has(input:is([type='checkbox'], [type='radio']):not(:checked)) {
 
 .button--secondary {
     background-color: transparent;
-    color: var(--color-secondary);
+    
+    p, span {
+        color: var(--color-secondary);
+    }
     border: solid 2px var(--color-secondary);
 }
 

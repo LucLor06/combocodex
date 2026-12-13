@@ -105,9 +105,11 @@ Register
                 <p>Sign Up</p>
             </button>
         </form>
-        <a class="text--xs" href="{% url 'account_login' %}">Login</a>
-        <a class="text--xs" href="{% url 'account_reset_password' %}">Reset Password</a>
-        <a class="text--xs" href="{% url 'email-resend' %}">Resend Email Verification</a>
+        <div>
+            <a class="text--xs" href="{% url 'account_login' %}">Login</a>
+            <a class="text--xs" href="{% url 'account_reset_password' %}">Reset Password</a>
+            <a class="text--xs" href="{% url 'email-resend' %}">Resend Email Verification</a>
+        </div>
     </div>
 </section>
 {% endblock content %}

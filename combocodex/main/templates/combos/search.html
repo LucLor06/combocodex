@@ -94,69 +94,78 @@ Combos | Search
             {% endfor %}
         </div>
         <form autocomplete="off" class="submit-search-form combos-search__form" id="combos-search__form" hx-get="{% url 'combos-search' %}" hx-target="#combos-search__found" hx-push-url="true" hx-history="false" hx-indicator="*:has( > .loader)">
-            <div>
-                <p class="text--center text--xs text--secondary">Click/tap items to remove</p>
-                <div class="legend-weapon__pairs">
-                    <div class="legend-weapon__pair" id="legend-weapon__pair-one">
-                        {% for legend in selected_legends %}
-                        <div class="legend" _="
-                        install LegendRemove
-                        init
-                            increment global legendCount
-                            trigger legendcountchanged
-                        end">
-                            <img draggable="false" src="{{ legend.icon }}">
-                            <input type="hidden" name='legend' value="{{ legend.id }}">
-                        </div>
-                        {% endfor %}
-                    </div>
-                    <div class="legend-weapon__pair" id="legend-weapon__pair-two">
-                        {% for weapon in selected_weapons %}
-                        <div class="weapon" _="
-                        install WeaponRemove
-                        init
-                            increment global weaponCount
-                            trigger weaponcountchanged
-                        end
-                        ">
-                            <img draggable="false" src="{{ weapon.icon }}">
-                            <input type="hidden" name='weapon' value="{{ weapon.id }}">
-                        </div>
-                        {% endfor %}
-                        <div class="legend-weapon__pair-clear">
-                            <p class="tooltip">Clear</p>
-                            <svg class="icon--error" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" _="
-                            on click
-                                get .legend in .legend-weapon__pair
-                                remove it
-                                get .weapon in .legend-weapon__pair
-                                remove it
-                                remove .disabled from .weapons
-                                remove .disabled from .legends
-                                set global legendCount to 0
-                                set global weaponCount to 0
+            <div class="combos-search__form__container">
+                <div>
+                    <div class="legend-weapon__pairs">
+                        <div class="legend-weapon__pair" id="legend-weapon__pair-one">
+                            {% for legend in selected_legends %}
+                            <div class="legend" _="
+                            install LegendRemove
+                            init
+                                increment global legendCount
                                 trigger legendcountchanged
+                            end">
+                                <img draggable="false" src="{{ legend.icon }}">
+                                <input type="hidden" name='legend' value="{{ legend.id }}">
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="legend-weapon__pair" id="legend-weapon__pair-two">
+                            {% for weapon in selected_weapons %}
+                            <div class="weapon" _="
+                            install WeaponRemove
+                            init
+                                increment global weaponCount
                                 trigger weaponcountchanged
-                                trigger submit on the closest parent <form/>
-                            end"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+                            end
+                            ">
+                                <img draggable="false" src="{{ weapon.icon }}">
+                                <input type="hidden" name='weapon' value="{{ weapon.id }}">
+                            </div>
+                            {% endfor %}
+                            <div class="legend-weapon__pair-clear">
+                                <p class="tooltip">Clear</p>
+                                <svg class="icon--error" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" _="
+                                on click
+                                    get .legend in .legend-weapon__pair
+                                    remove it
+                                    get .weapon in .legend-weapon__pair
+                                    remove it
+                                    remove .disabled from .weapons
+                                    remove .disabled from .legends
+                                    set global legendCount to 0
+                                    set global weaponCount to 0
+                                    trigger legendcountchanged
+                                    trigger weaponcountchanged
+                                    trigger submit on the closest parent <form/>
+                                end"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+                            </div>
                         </div>
                     </div>
+                    <p class="text--center text--xs text--secondary">Click/tap items to remove</p>
+                </div>
+                <div class="combo-search__form__actions">
+                    <button type="button" class="combos-search__show-advanced button--secondary" _="
+                    init
+                        set element showing to false
+                    end
+                    on click
+                        if showing
+                            remove .expanded from the next .expandable
+                            set the innerText of <p/> in me to 'Show Filters'
+                        else
+                            add .expanded to the next .expandable
+                            set the innerText of <p/> in me to 'Hide Filters'
+                        end
+                        set element showing to not showing
+                    end"><p>Show Filters</p></button>
+                    <button type="submit" class="combos-search__submit" type="button" class="combos-search__submit" hx-get="{% url 'combos-search' %}" hx-include="#combos-search__form" hx-swap="innerHTML show:top">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+                        <svg class="loader" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_HIK5{transform-origin:center;animation:spinner_XVY9 1s cubic-bezier(0.36,.6,.31,1) infinite}@keyframes spinner_XVY9{50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}</style><circle cx="12" cy="12" r="3"/><g class="spinner_HIK5"><circle cx="4" cy="12" r="3"/><circle cx="20" cy="12" r="3"/></g></svg>
+                        <p>Search</p>
+                    </button>
                 </div>
             </div>
-            <button type="button" class="combos-search__show-advanced" _="
-            init
-                set element showing to false
-            end
-            on click
-                if showing
-                    remove .expanded from the next .expandable
-                    set my innerText to 'Show Advanced'
-                else
-                    add .expanded to the next .expandable
-                    set my innerText to 'Hide Advanced'
-                end
-                set element showing to not showing
-            end">Show Advanced</button>
             <div class="expandable">
                 <div class="combos-search__form-advanced">
                     <div>
@@ -316,11 +325,6 @@ Combos | Search
                     </div>
                 </div>
             </div>
-            <button type="submit" class="combos-search__submit">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
-                <svg class="loader" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_HIK5{transform-origin:center;animation:spinner_XVY9 1s cubic-bezier(0.36,.6,.31,1) infinite}@keyframes spinner_XVY9{50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}</style><circle cx="12" cy="12" r="3"/><g class="spinner_HIK5"><circle cx="4" cy="12" r="3"/><circle cx="20" cy="12" r="3"/></g></svg>
-                <p>Search</p>
-            </button>
         </form>
         <div class="modal hidden">
             <div class="modal__content">
@@ -366,16 +370,27 @@ Combos | Search
 </section>
 <div id="combos-search__found" hx-indicator="*:has( > .loader)">
     {% partialdef combos %}
-    <h2 class="text--header">{% if combos %}{{ combo_count }} Combo{{ combo_count|pluralize }} Found{% else %}No combos found {% endif %}</h2>
+    {% with paginator=page.paginator %}
     <section id="combos-search__section">
-        {% include 'partials/pagination.html' with form='#combos-search__form' target='#combos-search__section' hx_push_url=True %}
-        <div class="section-content combos" id="combos" hx-disinherit="hx-indicator">
-            {% for combo in combos %}
-            {% include 'partials/combo.html' %}
-            {% endfor %}
-        </div>
-        {% include 'partials/pagination.html' with form='#combos-search__form' target='#combos-search__section' hx_push_url=True %}
+        <div class="section-content">
+            <div class="combos-search__pagination-top">
+                <div class="combos-search__pagination-top__count">
+                    <h2 class="text--white">{% if combos %}{{ combo_count }} Combo{{ combo_count|pluralize }} Found{% else %}No combos found {% endif %}</h2>
+                    {% if combos %}
+                    <p class="text--sm text--secondary">Displaying {{ page.start_index }}-{{ page.end_index }} of {{ combo_count }} items</p>
+                    {% endif %}
+                </div>
+                {% include 'partials/pagination.html' with form='#combos-search__form' target='#combos-search__section' hx_push_url=True %}
+            </div>
+            <div class="combos" id="combos" hx-disinherit="hx-indicator">
+                {% for combo in combos %}
+                {% include 'partials/combo.html' %}
+                {% endfor %}
+            </div>
+            {% include 'partials/pagination.html' with form='#combos-search__form' target='#combos-search__section' hx_push_url=True %}
+        <div>
     </section>
+    {% endwith %}
     {% endpartialdef combos %}
     {% partial combos %}
 </div>

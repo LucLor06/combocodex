@@ -1,13 +1,15 @@
 .combos-search__form {
     display: flex;
     flex-direction: column;
+    width: 100%;
 
     button {
         margin-block: 0;
     }
 
     .legend-weapon__pairs {
-        min-width: 320px;
+        padding-inline: 0;
+        justify-content: flex-start;
     }
 
     .combos-search__form-advanced {
@@ -40,5 +42,71 @@
         position: absolute;
         bottom: 100%;
         right: 0;
+    }
+
+    .combos-search__form__container {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: row;
+        width: 100%;
+        gap: 1rem;
+
+        @container (max-width: 825px) {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+
+
+    .combo-search__form__actions {
+        display: flex;
+        flex-flow: row;
+        gap: .5rem;
+        align-items: center;
+
+        button {
+            margin: 0;
+            min-height: 3rem;
+            padding: .75rem 1rem;
+        }
+    }
+}
+
+.combos-search__filters {
+    padding-bottom: 1rem;
+}
+
+#combos-search__found {
+    scroll-margin-top: 2rem;
+}
+
+.combos-search__pagination-top {
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    justify-content: space-between;
+
+    .pagination {
+        width: fit-content;
+        justify-content: flex-end;
+        margin: 0;
+    }
+
+    .combos-search__pagination-top__count {
+        margin: 0;
+    }
+}
+
+@container (max-width: 825px) {
+
+    .combos-search__pagination-top {
+        flex-direction: column;
+        gap: .75rem;
+    }
+
+    .combos-search__pagination-top__count {
+        h2, p {
+            text-align: center;
+        }
     }
 }
