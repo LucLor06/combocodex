@@ -131,7 +131,7 @@ class ComboManager(models.Manager):
         weapons = weapons[:2]
         paginate = kwargs.pop('paginate', True)
         page_number = kwargs.pop('page', 1)
-        recommended_first = kwargs.pop('recommended_first', True)
+        recommended_first = kwargs.pop('recommended_first', False)
 
         order_by = kwargs.pop('order_by', 'id')
         order_by_function = kwargs.pop('order_by_function', 'descending')

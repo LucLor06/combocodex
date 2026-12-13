@@ -154,7 +154,7 @@ def combos_search(request: HttpRequest):
     order_by = request.GET.get('order_by', 'id')
     order_by_function = request.GET.get('order_by_function', 'descending')
     includes = request.GET.getlist('includes', [])
-    recommended_first = 'recommended_first' in request.GET if request.GET else True
+    recommended_first = 'recommended_first' in request.GET
     users = request.GET.getlist('user', [])
     context = Combo.objects.search(legends, weapons, users, page=page_number, order_by=order_by, order_by_function=order_by_function, recommended_first=recommended_first, ignore_default_excludes=includes)
     if request.htmx and not request.htmx.history_restore_request:
