@@ -1,9 +1,9 @@
-$font-size-xl: clamp(48px, 5vw, 96px);
-$font-size-lg: clamp(40px, 3vw, 64px);
-$font-size-md: clamp(20px, 1.5vw, 36px);
-$font-size-sm: clamp(16px, 1.25vw, 28px);
-$font-size-xs: clamp(12px, 1vw, 20px);
-$font-size-xxs: clamp(12px, .75vw, 18px);
+$font-size-xl:  clamp(3rem, calc(2.5rem + 2.75vw), 6rem);
+$font-size-lg:  clamp(2.25rem, calc(1.75rem + 1.5vw), 4rem);
+$font-size-md:  clamp(1.125rem, calc(1rem + .425vw), 1.75rem);
+$font-size-sm:  clamp(1rem, calc(.875rem + .35vw), 1.5rem);
+$font-size-xs:  clamp(.875rem, calc(.75rem + .25vw), 1.25rem);
+$font-size-xxs: clamp(.75rem, calc(.625rem + .175vw), 1rem);
 
 @font-face {
     font-family: 'BebasNeue';
@@ -11,12 +11,12 @@ $font-size-xxs: clamp(12px, .75vw, 18px);
 }
 
 @font-face {
-    font-family: 'Dosis';
-    src: url(fonts/Dosis.ttf);
+    font-family: 'Barlow';
+    src: url(fonts/Barlow.ttf);
 }
 
 :root {
-    --plyr-font-family: 'Dosis';
+    --plyr-font-family: 'Barlow';
 }
 
 h1, h2, h3, h4, h5, p, a, li, sub, input, button, label {
@@ -47,7 +47,7 @@ h3 {
 
 p, a, li, sub, input, button, label, textarea {
     text-align: left;
-    font-family: 'Dosis';
+    font-family: 'Barlow';
 }
 
 p {
