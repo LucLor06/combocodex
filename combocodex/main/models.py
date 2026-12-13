@@ -238,6 +238,61 @@ class Combo(models.Model):
     class Meta:
         ordering = ['-id']
 
+        indexes = [
+            models.Index(
+                fields=['legend_one', 'legend_two'],
+                name='combo_legends_idx',
+            ),
+            models.Index(
+                fields=['weapon_one', 'weapon_two'],
+                name='combo_weapons_idx',
+            ),
+            models.Index(
+                fields=['legend_one', 'weapon_two'],
+                name='combo_l1_w2_idx',
+            ),
+            models.Index(
+                fields=['legend_two', 'weapon_one'],
+                name='combo_l2_w1_idx',
+            ),
+            models.Index(
+                fields=['legend_two', 'weapon_two'],
+                name='combo_l2_w2_idx',
+            ),
+            models.Index(
+                fields=['legend_one', 'weapon_one', 'legend_two', 'weapon_two'],
+                name='combo_pairs_idx',
+            ),
+            models.Index(
+                fields=['-is_recommended', '-id'],
+                name='combo_priority_id_idx',
+            ),
+            models.Index(
+                fields=['-is_recommended', '-views'],
+                name='combo_priority_views_idx',
+            ),
+            models.Index(
+                fields=['-is_recommended', 'video_duration'],
+                name='combo_priority_duration_idx',
+            ),
+            models.Index(
+                fields=['-is_recommended', '-created_on'],
+                name='combo_priority_date_idx',
+            ),
+            models.Index(
+                fields=['views'],
+                name='combo_views_idx',
+            ),
+            models.Index(
+                fields=['video_duration'],
+                name='combo_duration_idx',
+            ),
+            models.Index(
+                fields=['created_on'],
+                name='combo_date_idx',
+            ),
+        ]
+
     def get_absolute_url(self):
         return f'/combos/{self.pk}/'
 
