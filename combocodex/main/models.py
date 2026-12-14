@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models, transaction
 from django.utils.text import slugify
 from django.db.models import F, Q, Count
 from django.core.paginator import Paginator
@@ -56,6 +56,41 @@ class Guest(models.Model):
         combos = Combo.objects.filter(guests=self)
         self.combos.remove(*combos)
         user.combos.add(*combos)
+
+
+class PatchManager(models.Manager):
+    @transaction.atomic
+    def apply(self):
+        patches = list(self.order_by('date').values('id', 'date'))
+        updated = 0
+
+        for i, patch in enumerate(patches):
+            combos = Combo.objects.filter(
+                created_on__gte=patch['date']
+            )
+
+            if i + 1 < len(patches):
+                combos = combos.filter(
+                    created_on__lt=patches[i + 1]['date']
+                )
+
+            updated += combos.update(patch_id=patch['id'])
+
+        return updated
+
+class Patch(models.Model):
+    number = models.CharField(max_length=32, unique=True)
+    date = models.DateField(default=datetime.today, unique=True)
+    objects = PatchManager()
+
+    class Meta:
+        ordering = ['-date']
+
+    def __str__(self):
+        return self.number
+
+def combo_patch_get_default():
+    return Patch.objects.order_by('-date').values_list('pk', flat=True).first()
 
 
 def combo_video_upload_to(instance, filename):
@@ -215,19 +250,6 @@ class ComboManager(models.Manager):
                         combinations[f'{legend_one.name}{weapon_one.name}{legend_two.name}{weapon_two.name}'] = {'count': count, 'has_recommended': has_recommended}
 
         return combinations
-
-
-class Patch(models.Model):
-    number = models.CharField(max_length=32, unique=True)
-
-    class Meta:
-        ordering = ['-id']
-
-    def __str__(self):
-        return self.number
-
-def combo_patch_get_default():
-    return Patch.objects.values_list('pk', flat=True).first()
 
 
 class Combo(models.Model):
