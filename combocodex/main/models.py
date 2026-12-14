@@ -254,6 +254,7 @@ class ComboManager(models.Manager):
 
 class Combo(models.Model):
     CODEX_COINS = 5
+    is_flagged = models.BooleanField(default=False)
     is_verified = models.BooleanField(default=False)
     is_recommended = models.BooleanField(default=False)
     is_outdated = models.BooleanField(default=False)
