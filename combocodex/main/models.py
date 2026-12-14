@@ -132,6 +132,7 @@ class ComboManager(models.Manager):
         paginate = kwargs.pop('paginate', True)
         page_number = kwargs.pop('page', 1)
         recommended_first = kwargs.pop('recommended_first', False)
+        patch = kwargs.pop('patch', None)
 
         order_by = kwargs.pop('order_by', 'id')
         order_by_function = kwargs.pop('order_by_function', 'descending')
@@ -180,6 +181,9 @@ class ComboManager(models.Manager):
 
         combos = combos.filter(legend_filter & weapon_filter & kwarg_filter)
 
+        if patch is not None:
+            combos = combos.filter(patch__number=patch)
+
         if recommended_first:
             combos = combos.order_by('-is_recommended', order_by)
         else:
@@ -213,6 +217,19 @@ class ComboManager(models.Manager):
         return combinations
 
 
+class Patch(models.Model):
+    number = models.CharField(max_length=32, unique=True)
+
+    class Meta:
+        ordering = ['-id']
+
+    def __str__(self):
+        return self.number
+
+def combo_patch_get_default():
+    return Patch.objects.values_list('pk', flat=True).first()
+
+
 class Combo(models.Model):
     CODEX_COINS = 5
     is_verified = models.BooleanField(default=False)
@@ -222,6 +239,7 @@ class Combo(models.Model):
     is_alternate_gamemode = models.BooleanField(default=False)
     is_dodgeable = models.BooleanField(default=False)
     created_on = models.DateField(default=datetime.today)
+    patch = models.ForeignKey('Patch', related_name='combos', default=combo_patch_get_default, blank=True, null=True, on_delete=models.SET_NULL)
     legend_one = models.ForeignKey('Legend', related_name='combos_one', on_delete=models.CASCADE)
     weapon_one = models.ForeignKey('Weapon', related_name='combos_one', on_delete=models.CASCADE)
     legend_two = models.ForeignKey('Legend', related_name='combos_two', on_delete=models.CASCADE)
@@ -586,6 +604,7 @@ class DailyChallengeManager(models.Manager):
         challenge = self.create(legend_one=legend_one, weapon_one=weapon_one, legend_two=legend_two, weapon_two=weapon_two)
         return challenge
 
+
 class DailyChallenge(models.Model):
     CODEX_COINS = 10
     created_on = models.DateField(default=datetime.today)
@@ -601,7 +620,6 @@ class DailyChallenge(models.Model):
 
     def __str__(self):
         return f'{self.legend_one.name} ({self.weapon_one.name}) {self.legend_two.name} ({self.weapon_two.name})'
-
 
 class WebsiteSocial(AbstractModel):
     link = models.URLField()
