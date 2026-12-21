@@ -176,7 +176,7 @@ def redirect_combos_search(request):
     return redirect(reverse('combos-search'))
 
 def combos_random(request):
-    combo = Combo.objects.random()
+    combo = Combo.objects.random()[0]
     return redirect(reverse('combos-combo', kwargs={'pk': combo.pk}))
 
 

@@ -113,9 +113,9 @@ class ComboManager(models.Manager):
     def unverified(self):
         return self.select_weapons_legends().filter(is_verified=False)
 
-    def random(self, *, legends=[], weapons=[]):
-        combo = self.search(legends=legends, weapons=weapons, paginate=False).get('combos').order_by('?').first()
-        return combo
+    def random(self, *, legends=[], weapons=[], count=1):
+        combos = self.search(legends=legends, weapons=weapons, paginate=False).get('combos').order_by('?')[:count]
+        return combos
 
     def create_from_post(self, post, files, submitter=None, **kwargs):
         from user.models import User

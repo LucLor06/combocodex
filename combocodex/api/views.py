@@ -59,8 +59,10 @@ def api_user_link(request):
 def api_combos_random(request):
     legends = request.query_params.getlist('legends', [])
     weapons = request.query_params.getlist('weapons', [])
-    combo = Combo.objects.random(legends=legends, weapons=weapons)
-    return Response({'combo': ComboSerializer(combo, context={'request': request}).data})
+    count = int(request.query_params.get('count', 1))
+    combos = Combo.objects.random(legends=legends, weapons=weapons, count=count)
+    print(combos)
+    return Response(ComboSerializer(combos, many=True, context={'request': request}).data)
 
 @api_view(['POST'])
 def api_combos_upload(request):
@@ -82,6 +84,7 @@ def api_combos_upload(request):
     try:
         combo = Combo.objects.create_from_post(post, request.FILES, submitter, users=users, **kwargs)
         message = 'Combo successfully submitted'
+        response['combo'] = combo.id
         status = 200
     except ValidationError as e:
         message = 'There were errors when submitting your combo'
