@@ -53,6 +53,26 @@ Combos | Submit
         </div>
     </div>
 </div>
+<div class="modal challenges-modal hidden">
+    <div class="modal__content home__daily-challenges-modal">
+        <div class="modal__header">
+            <h2 class="text--center">Challenges</h2>
+        </div>
+        <div class="modal__main">
+            <div class="home__daily-challenges">
+                {% for daily_challenge in daily_challenges %}
+                {% include 'partials/daily-challenge.html' %}
+                {% endfor %}
+            </div>
+        </div>
+        <div class="modal__actions">
+            <button _="
+            on click
+                add .hidden to the closest .modal
+            end">Done</button>
+        </div>
+    </div>
+</div>
 <section>
     <script type="text/hyperscript">
         init
@@ -88,10 +108,17 @@ Combos | Submit
         end
     </script>
     <div class="section-content">
-        <p>Press a Legend/Weapon pair to add it to your combo. Order does not matter. Ensure you follow <a _="
-        on click
-            remove .hidden from the previous .modal
-        end">the rules</a>.</p>
+        <div>
+            <p>Press a Legend/Weapon pair to add it to your combo. Order does not matter. Ensure you follow <a _="
+            on click
+                remove .hidden from the previous .modal
+            end">the rules</a>.</p>
+            <button _="
+            on click
+                remove .hidden from .challenges-modal
+            end
+            ">Today's Challenges</button>
+        </div>
         <div class="legends">
             {% for legend in legends %}
             <div class="pair-container">
@@ -196,7 +223,7 @@ Combos | Submit
                         <input name="user" type="hidden" value="{{ user.username }}">
                     </div>
                     {% endif %}
-                    <button type="button" _="
+                    <button type="button" class="button--full" _="
                     on click
                         remove .hidden from the next .modal
                     end
@@ -208,16 +235,16 @@ Combos | Submit
                         end
                     end">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
-                        <p>Add user</p>
+                        <span>Add user</span>
                     </button>
                 </div>
             </div>
             <div>
                 <h3 class="text--center">Video</h3>
                 <div class="combos-submit__video">
-                    <label class="button">
+                    <label class="button button--full">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
-                        <p>Add Video</p>
+                        <span>Add Video</span>
                         <input type="file" name="video" accept="video/mp4" _="
                         on change
                             if my.files.length > 0
@@ -245,7 +272,7 @@ Combos | Submit
         end">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
             <svg class="loader" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_HIK5{transform-origin:center;animation:spinner_XVY9 1s cubic-bezier(0.36,.6,.31,1) infinite}@keyframes spinner_XVY9{50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}</style><circle cx="12" cy="12" r="3"/><g class="spinner_HIK5"><circle cx="4" cy="12" r="3"/><circle cx="20" cy="12" r="3"/></g></svg>
-            <p>Submit</p>
+            <span>Submit</span>
         </button>
         <div class="modal hidden">
             <div class="modal__content">
@@ -280,7 +307,7 @@ Combos | Submit
                     {% endpartialdef %}
                 </div>
                 <div class="modal__actions">
-                    <button type="button" _="
+                    <button type="button" class="button--full" _="
                     on click
                         add .hidden to the closest .modal
                     end">Done</button>

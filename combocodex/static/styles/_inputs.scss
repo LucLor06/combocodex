@@ -7,15 +7,15 @@ button, input[type='submit'], .button {
     font-size: $font-size-sm;
     display: flex;
     justify-content: center;
+    width: fit-content;
     align-items: center;
-    padding: .25rem .5rem;
+    padding: clamp(.5rem, .75vw, .75vw);
     border: none;
-    gap: .25rem;
+    gap: .5rem;
     background-color: var(--color-secondary);
     color: $color-text;
     border-radius: .5rem;
     transition: scale 125ms, opacity 125ms;
-
     cursor: pointer;
 
     p {
@@ -49,11 +49,22 @@ button, input[type='submit'], .button {
         }
     }
 
-    .button--fit-content {
+    &.button--fit-content {
         width: fit-content;
+    }
+
+    &.button--toggle {
+        width: 100%;
+    }
+
+    &.button--full {
+        width: 100%;
     }
 }
 
+a.button {
+    text-decoration: none;
+}
 
 input:is([type='text'], [type='search'], [type='email'], [type='password']), textarea {
     display: block;
@@ -94,6 +105,10 @@ label.button:has(input:is([type='checkbox'], [type='radio']):not(:checked)) {
     
     p, span {
         color: var(--color-secondary);
+    }
+
+    svg path {
+        fill: var(--color-secondary);
     }
     border: solid 2px var(--color-secondary);
 }

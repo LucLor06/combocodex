@@ -3,77 +3,58 @@
 
 {% block title %}ComboCodex{% endblock title %}
 
-{% block header %}
-<h1>Welcome</h1>
-{% endblock header %}
-
 {% block content %}
-<section>
+<div class="home-hero__wrapper">
     <div class="section-content">
-        <div class="home-info">
-            <div class="home-info__logo">
-                <img draggable="false" src="{% static 'logo.png' %}">
+        <div class="home-hero">
+            <div class="home-hero__content">
+                <div class="home-hero__content__header">
+                    <img src="{% static 'logo.png' %}">
+                    <h1>ComboCodex</h1>
+                </div>
+                <p class="text--secondary">Discover, share, and explore Brawlhalla team combos.</p>
+                <div class="home-hero__content__buttons">
+                    <a class="button" href="{% url 'combos-search' %}">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+                        <span>Search Combos</span>
+                    </a>
+                    <a class="button button--secondary" href="https://discord.com/oauth2/authorize?client_id=1086175083107717150">
+                        <svg viewBox="0 -28.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
+    <g>
+        <path d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z" fill="#5865F2" fill-rule="nonzero">
+
+</path>
+    </g>
+</svg>
+                        <span>Add Our Bot</span>
+                    </a>
+                </div>
+                <div class="home-hero__content__links">
+                    <a href="{% url 'combos-submit' %}">Submit a Combo</a>
+                    <a href="https://discord.gg/5n4JWMb">Join Discord</a>
+                </div>
             </div>
-            <div class="home-info__description">
-                <p>ComboCodex is the place for team combo enthusiasts!</p>
-                <p><b>Looking for combos?</b> Try <a href="{% url 'combos-search' %}">searching for combos</a>, <a href="{% url 'requests-submit' %}">requesting combos</a>, <a href="{% url 'combos-spreadsheet' %}">using the spreadsheet</a>, or <a href="https://discord.com/oauth2/authorize?client_id=1086175083107717150">installing our discord bot</a>!</p>
-                <p><b>Want to get involved?</b> <a href="{% url 'account_signup' %}">Sign up</a>, <a href="{% url 'combos-submit' %}">submit combos</a>, and check out some of our socials below!</p>
-                <div class="home-info__socials socials">
-                    {% for social in socials %}
-                    {% include 'partials/social.html' %}
-                    {% endfor %}
+            <div class="home-header__stats">
+                <div>
+                    <h2 class="text--center text--xl counter" style="--target: {{ combo_count }}"></h2>
+                    <p class="text--md text--center">Combos in the Codex</p>
+                    <p class="text--secondary text--sm text--center"><strong>{{ today_combo_count }}</strong> added today</p>
                 </div>
             </div>
         </div>
-        <div class="home-stats">
-            <div>
-                <button _="
-                on click
-                remove .hidden from the next .modal
-                end">View Daily Challenges</button>
-            </div>
-            
-            <div>
-                <h2 class="text--center">{{ today_combo_count }}</h2>
-                <p class="text--xs text--center">Combos today</p>
-            </div>
-            <div>
-                <h2 class="text--center">{{ combo_count }}</h2>
-                <p class="text--xs text--center">Combos in the Codex</p>
-            </div>
-            <div>
-                <h3 class="text--center">Weekly User</h3>
-                <a class="home__weekly-user text--center text--lg {{ weekly_user.user_color.css_class }}" href="{{ weekly_user.get_absolute_url }}">{{ weekly_user.username }}</a>
-            </div>
-        </div>
-    </div>
-</section>
-<div class="modal hidden">
-    <div class="modal__content home__daily-challenges-modal">
-        <div class="modal__header">
-            <h2 class="text--center">Challenges</h2>
-        </div>
-        <div class="modal__main">
-            <div class="home__daily-challenges">
-                {% for daily_challenge in daily_challenges %}
-                {% include 'partials/daily-challenge.html' %}
-                {% endfor %}
-            </div>
-        </div>
-        <div class="modal__actions">
-            <button _="
-            on click
-                add .hidden to the closest .modal
-            end">Done</button>
-        </div>
     </div>
 </div>
-<h2 class="text--header">Recent Combos</h2>
 <section>
-    <div class="section-content combos">
-        {% for combo in combos %}
-        {% include 'partials/combo.html' %}
-        {% endfor %}
+    <div class="section-header">
+        <h2>Recent Combos</h2>
+        <p><a href={% url 'combos-search' %}>View all {{ combo_count }}</a></p>
+    </div>
+    <div class="section-content">
+        <div class="combos">
+            {% for combo in combos %}
+            {% include 'partials/combo.html' %}
+            {% endfor %}
+        </div>
     </div>
 </section>
 {% endblock content %}

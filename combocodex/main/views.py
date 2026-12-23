@@ -19,7 +19,7 @@ class StaffRequiredMixin(UserPassesTestMixin):
         return self.request.user.is_staff
 
 def home(request):
-    context = {'combos': Combo.objects.verified()[:4], 'socials': WebsiteSocial.objects.all(), 'daily_challenges': DailyChallenge.objects.current(), 'combo_count': Combo.objects.verified().count(), 'user_count': User.objects.count(), 'weekly_user': User.weekly_user(), 'today_combo_count': Combo.objects.filter(created_on=datetime.today()).count()}
+    context = {'combos': Combo.objects.verified()[:4], 'combo_count': Combo.objects.verified().count(), 'today_combo_count': Combo.objects.filter(created_on=datetime.today()).count()}
     return render(request, 'home.html', context)
 
 def help(request):
@@ -72,7 +72,7 @@ def combos_submit(request):
     read_rules = request.session.get('read_rules', False)
     if not read_rules:
         request.session['read_rules'] = True
-    context = {'legends': Legend.objects.prefetch_related('weapons'), 'read_rules': read_rules}
+    context = {'legends': Legend.objects.prefetch_related('weapons'), 'read_rules': read_rules, 'daily_challenges': DailyChallenge.objects.current()}
     if request.htmx and 'filter_users' in request.GET:
         users = User.objects.filter(username__icontains=request.GET['filter_users'])
         return render(request, 'combos/submit.html#users', {'users': users})

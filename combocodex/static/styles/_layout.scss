@@ -13,9 +13,11 @@ body {
     flex-direction: column;
 }
 
-header {
+header h1 {
     margin-top: $font-size-lg;
-    padding: 1rem 5%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    padding: 2rem 5%;
+    margin-bottom: 0;
 }
 
 img {
@@ -51,6 +53,9 @@ section {
     width: fit-content;
     background-color: $color-base;
     padding-block: 1rem;
+    display: flex;
+    flex-flow: column;
+    gap: 1rem;
 }
 
 .section-content {
@@ -60,4 +65,13 @@ section {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+}
+
+.section-header {
+    width: clamp(340px, 70%, 1200px);
+    margin-inline: auto;
+
+    h2 {
+        color: white;
+    }
 }

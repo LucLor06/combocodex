@@ -18,6 +18,8 @@
         justify-content: center;
         gap: 1rem;
 
+        button, .button {}
+
 
         & > div {
             min-width: 320px;
@@ -42,6 +44,7 @@
         position: absolute;
         bottom: 100%;
         right: 0;
+        padding: .5rem;
     }
 
     .combos-search__form__container {

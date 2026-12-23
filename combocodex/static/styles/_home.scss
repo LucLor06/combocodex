@@ -1,29 +1,64 @@
-.home-info {
+.home-hero {
+    margin-block: 4rem;
+    margin-top: calc(4rem + clamp(2.25rem, calc(1.75rem + 1.5vw), 4rem));
     display: flex;
-    flex-flow: row-reverse wrap;
+    flex-flow: row;
+    align-items: center;
+    justify-content: space-between;
 
-    .home-info__description {
-        flex: 4;
-        min-width: 320px;
-        display: flex;
+    .home-hero__content {
+
+        &__header {
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+
+            img {
+                width: $font-size-xl;
+            }
+        }
+
+        &__buttons {
+            display: flex;
+            flex-flow: row;
+            gap: 1rem;
+            margin-block: 1rem;
+
+            .button {
+                margin: 0;
+            }
+        }
+        &__links {
+            display: flex;
+            flex-flow: row wrap;
+            gap: 1rem;
+
+            a {
+                margin: 0;
+            }
+        }
+    }
+}
+
+@container (width <= 1000px) {
+    .home-hero {
         flex-direction: column;
+        gap: 2rem;
 
-        .home-info__socials {
-            margin-top: auto;
+        .home-hero__content {
+            p {
+                text-align: center;
+            }
+
+            &__header, &__buttons, &__links {
+                justify-content: center;
+            }
         }
     }
+}
 
-    .home-info__logo {
-        flex: 1;
-
-        img {
-            margin-inline: auto;
-            width: 100%;
-            min-width: 300px;
-            max-width: 50%;
-            display: block;
-        }
-    }
+.home-hero__wrapper {
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
 }
 
 .home__daily-challenges {

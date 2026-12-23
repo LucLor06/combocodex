@@ -74,7 +74,7 @@ a {
 
 .text--secondary {
     font-size: $font-size-md;
-    opacity: 0.5;
+    color: color-mix(in srgb, black, white);
 }
 
 .text--tertriary {
@@ -109,6 +109,10 @@ a {
 .text--pro {
     margin: 0;
     padding: 0;
+}
+
+.text--xl {
+    font-size: $font-size-xl;
 }
 
 .text--lg {
@@ -187,5 +191,33 @@ svg {
 
     path {
         fill: $color-error;
+    }
+}
+
+@property --count {
+    syntax: "<integer>";
+    initial-value: 0;
+    inherits: false;
+}
+
+.counter {
+    --count: var(--target);
+    counter-reset: number var(--count);
+    animation: count-up 1.5s cubic-bezier(0.3, 0.45, 0.6, 1);
+}
+
+.counter::after {
+    content: counter(number);
+}
+
+@keyframes count-up {
+    from {
+        --count: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .counter {
+        animation: none;
     }
 }

@@ -161,11 +161,11 @@ Combos | Search
                             set the innerText of <p/> in me to 'Hide Filters'
                         end
                         set element showing to not showing
-                    end"><p>Show Filters</p></button>
+                    end"><span>Show Filters</span></button>
                     <button type="submit" class="combos-search__submit" type="button" class="combos-search__submit" hx-get="{% url 'combos-search' %}" hx-include="#combos-search__form" hx-swap="innerHTML show:top">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
                         <svg class="loader" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_HIK5{transform-origin:center;animation:spinner_XVY9 1s cubic-bezier(0.36,.6,.31,1) infinite}@keyframes spinner_XVY9{50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}</style><circle cx="12" cy="12" r="3"/><g class="spinner_HIK5"><circle cx="4" cy="12" r="3"/><circle cx="20" cy="12" r="3"/></g></svg>
-                        <p>Search</p>
+                        <span>Search</span>
                     </button>
                 </div>
             </div>
@@ -228,7 +228,7 @@ Combos | Search
                                 <input name="user" type="hidden" value="{{ user.username }}">
                             </div>
                             {% endfor %}
-                            <button type="button" _="
+                            <button type="button" class="button--full" _="
                             init
                                 if userCount >= 2
                                     add .hidden to me
@@ -247,7 +247,7 @@ Combos | Search
                                 end
                             end">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
-                                <p>Add user</p>
+                                <span>Add user</span>
                             </button>
                         </div>
                     </div>
@@ -258,25 +258,25 @@ Combos | Search
                             trigger submit on the closest parent <form/>
                         end">
                             {% if request.user.is_staff %}
-                            <label class="button">
+                            <label class="button button--toggle">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M5,21V4h9l0.4,2H20V16H13l-0.4-2H7v7H5Zm7.5-11Zm2.15,4H18V8H12.75l-0.4-2H7v6h7.25l0.4,2Z"/></svg>
-                                <p>Flagged</p>
+                                <span>Flagged</span>
                                 <input type="radio" name="order_by" value="is_flagged" {% if order_by == 'is_flagged' %} checked{% endif %}>
                             </label>
                             {% endif %}
-                            <label class="button">
+                            <label class="button button--toggle">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg>
-                                <p>Date Created</p>
+                                <span>Date Created</span>
                                 <input type="radio" name="order_by" value="id" {% if order_by == 'id' %} checked{% endif %}>
                             </label>
-                            <label class="button">
+                            <label class="button button--toggle">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M640-160v-280h160v280H640Zm-240 0v-640h160v640H400Zm-240 0v-440h160v440H160Z"/></svg>
-                                <p>Views</p>
+                                <span>Views</span>
                                 <input type="radio" name="order_by" value="views" {% if order_by == 'views' %} checked{% endif %}>
                             </label>
-                            <label class="button">
+                            <label class="button button--toggle">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l160-160v440L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z"/></svg>
-                                <p>Video Length</p>
+                                <span>Video Length</span>
                                 <input type="radio" name="order_by" value="video_duration" {% if order_by == 'video_duration' %} checked{% endif %}>
                             </label>
                             <label class="button combos-search__order-by--function" _="
@@ -311,24 +311,24 @@ Combos | Search
                         on change from <input/> in me
                             trigger submit on the closest parent <form/>
                         end">
-                            <label class="button">
+                            <label class="button button--toggle">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m644-428-58-58q9-47-27-88t-93-32l-58-58q17-8 34.5-12t37.5-4q75 0 127.5 52.5T660-500q0 20-4 37.5T644-428Zm128 126-58-56q38-29 67.5-63.5T832-500q-50-101-143.5-160.5T480-720q-29 0-57 4t-55 12l-62-62q41-17 84-25.5t90-8.5q151 0 269 83.5T920-500q-23 59-60.5 109.5T772-302Zm20 246L624-222q-35 11-70.5 16.5T480-200q-151 0-269-83.5T40-500q21-53 53-98.5t73-81.5L56-792l56-56 736 736-56 56ZM222-624q-29 26-53 57t-41 67q50 101 143.5 160.5T480-280q20 0 39-2.5t39-5.5l-36-38q-11 3-21 4.5t-21 1.5q-75 0-127.5-52.5T300-500q0-11 1.5-21t4.5-21l-84-82Zm319 93Zm-151 75Z"/></svg>
-                                <p>Include Unverified</p>
+                                <span>Include Unverified</span>
                                 <input type="checkbox" name="includes" value="is_verified"{% if 'is_verified' in includes %} checked{% endif %}>
                             </label>
-                            <label class="button">
+                            <label class="button button--toggle">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m600-120-240-84-186 72q-20 8-37-4.5T120-170v-560q0-13 7.5-23t20.5-15l212-72 240 84 186-72q20-8 37 4.5t17 33.5v560q0 13-7.5 23T812-192l-212 72Zm-40-98v-468l-160-56v468l160 56Zm80 0 120-40v-474l-120 46v468Zm-440-10 120-46v-468l-120 40v474Zm440-458v468-468Zm-320-56v468-468Z"/></svg>
-                                <p>Include Map Specific</p>
+                                <span>Include Map Specific</span>
                                 <input type="checkbox" name="includes" value="is_map_specific"{% if 'is_map_specific' in includes %} checked{% endif %}>
                             </label>
-                            <label class="button">
+                            <label class="button button--toggle">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m388-212-56-56 92-92-92-92 56-56 92 92 92-92 56 56-92 92 92 92-56 56-92-92-92 92ZM200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Z"/></svg>
-                                <p>Include Outdated</p>
+                                <span>Include Outdated</span>
                                 <input type="checkbox" name="includes" value="is_outdated"{% if 'is_outdated' in includes %} checked{% endif %}>
                             </label>
-                            <label class="button">
+                            <label class="button button--toggle">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="m387-412 35-114-92-74h114l36-112 36 112h114l-93 74 35 114-92-71-93 71ZM240-40v-309q-38-42-59-96t-21-115q0-134 93-227t227-93q134 0 227 93t93 227q0 61-21 115t-59 96v309l-240-80-240 80Zm240-280q100 0 170-70t70-170q0-100-70-170t-170-70q-100 0-170 70t-70 170q0 100 70 170t170 70ZM320-159l160-41 160 41v-124q-35 20-75.5 31.5T480-240q-44 0-84.5-11.5T320-283v124Zm160-62Z"/></svg>
-                                <p>Recommended First</p>
+                                <span>Recommended First</span>
                                 <input type="checkbox" name="recommended_first"{% if recommended_first %} checked{% endif %}>
                             </label>
                         </div>
@@ -382,16 +382,16 @@ Combos | Search
     {% partialdef combos %}
     {% with paginator=page.paginator %}
     <section id="combos-search__section">
-        <div class="section-content">
-            <div class="combos-search__pagination-top">
-                <div class="combos-search__pagination-top__count">
-                    <h2 class="text--white">{% if combos %}{{ combo_count }} Combo{{ combo_count|pluralize }} Found{% else %}No combos found {% endif %}</h2>
-                    {% if combos %}
-                    <p class="text--sm text--secondary">Displaying {{ page.start_index }}-{{ page.end_index }} of {{ combo_count }} items</p>
-                    {% endif %}
-                </div>
-                {% include 'partials/pagination.html' with form='#combos-search__form' target='#combos-search__section' hx_push_url=True %}
+        <div class="combos-search__pagination-top section-header">
+            <div class="combos-search__pagination-top__count">
+                <h2>{% if combos %}{{ combo_count }} Combo{{ combo_count|pluralize }} Found{% else %}No combos found {% endif %}</h2>
+                {% if combos %}
+                <p class="text--sm text--secondary">Displaying {{ page.start_index }}-{{ page.end_index }} of {{ combo_count }} items</p>
+                {% endif %}
             </div>
+            {% include 'partials/pagination.html' with form='#combos-search__form' target='#combos-search__section' hx_push_url=True %}
+        </div>
+        <div class="section-content">
             <div class="combos" id="combos" hx-disinherit="hx-indicator">
                 {% for combo in combos %}
                 {% include 'partials/combo.html' %}
