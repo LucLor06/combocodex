@@ -4,6 +4,12 @@
     gap: .5rem;
 }
 
+@container (width <= 825px) {
+    .legends, .weapons {
+        justify-content: center;
+    }
+}
+
 .disabled {
     pointer-events: none;
     opacity: .25 !important;

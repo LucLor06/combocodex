@@ -17,7 +17,7 @@
         flex-flow: row wrap;
         justify-content: center;
         gap: 1rem;
-        
+
 
         & > div {
             min-width: 320px;
@@ -51,7 +51,7 @@
         width: 100%;
         gap: 1rem;
 
-        @container (max-width: 825px) {
+        @container (width <= 825px) {
             flex-direction: column;
             align-items: center;
         }
@@ -97,7 +97,7 @@
     }
 }
 
-@container (max-width: 825px) {
+@container (width <= 825px) {
 
     .combos-search__pagination-top {
         flex-direction: column;

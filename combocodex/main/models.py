@@ -103,6 +103,17 @@ def combo_post_upload_to(instance, filename):
     token = token_urlsafe(6)
     return f'combos/posters/{instance.legend_one.slug}-{instance.weapon_one.slug}-{instance.legend_two.slug}-{instance.weapon_two.slug}-{token}.{ext}'
 
+def parse_items(items, model):
+    parsed_items = []
+    for item in items:
+        try:
+            int(item)
+        except(ValueError, TypeError):
+            parsed_items.append(model.objects.get(slug__iexact=item).id)
+        else:
+            parsed_items.append(item)
+    return parsed_items
+
 class ComboManager(models.Manager):
     def select_weapons_legends(self):
         return self.select_related('legend_one', 'weapon_one', 'legend_two', 'weapon_two')
@@ -184,17 +195,6 @@ class ComboManager(models.Manager):
             except User.DoesNotExist:
                 guest = Guest.objects.get(username__iexact=username)
                 combos = combos.filter(guests=guest)
-
-        def parse_items(items, model):
-            parsed_items = []
-            for item in items:
-                try:
-                    int(item)
-                except(ValueError, TypeError):
-                    parsed_items.append(model.objects.get(name__iexact=item).id)
-                else:
-                    parsed_items.append(item)
-            return parsed_items
 
         legends = parse_items(legends, Legend)
         legend_filter = Q()

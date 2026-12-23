@@ -4,7 +4,6 @@ from discord import app_commands
 import requests
 import httpx
 from functools import cached_property
-from environment_variables import DISCORD_TOKEN
 
 intents = discord.Intents.default()
 
@@ -71,6 +70,9 @@ def build_payload(interaction: discord.Interaction | commands.Context, **kwargs)
 
 def md_bullets(items) -> str:
     return '\n'.join([f'- {item}' for item in items])
+
+def md_inline(items) -> str:
+    return ' | '.join(items)
 
 @bot.tree.command(name='link', description='Link your discord account to a ComboCodex account', guilds=UPLOAD_GUILDS)
 async def link(interaction: discord.Interaction, username: str, password: str):
@@ -295,9 +297,9 @@ class SiteUploadResult:
 
 
 class DiscordUploadResult:
-    def __init__(self, combo, messages=[], exceptions=[]):
+    def __init__(self, combo, messages=[], exceptions=None):
         self.combo = combo
-        self.exceptions = exceptions
+        self.exceptions = exceptions if exceptions is not None else []
         self.messages = messages
 
     @property
@@ -312,6 +314,7 @@ class UploadCombo:
         self.message = self.manager.message
         self.users = self.manager.users
         self.video = video
+        self.parsed_from = None
         self.exceptions = []
         self.parse_legends_weapons()
         self.site_upload = None
@@ -333,6 +336,20 @@ class UploadCombo:
         try:
             parsed_items = parse_legends_weapons(self.video.filename.split('.')[0], content_type='video')
             self.legend_one, self.weapon_one, self.legend_two, self.weapon_two = parsed_items
+            self.parsed_from = 'video'
+            return
+        except Exception as e:
+            video_exception = e
+            print(e)
+
+        if not self.manager.can_parse_from_message:
+            self.exceptions.append(video_exception)
+            return
+
+        try:
+            parsed_items = parse_legends_weapons(self.message.clean_content, content_type='message')
+            self.legend_one, self.weapon_one, self.legend_two, self.weapon_two = parsed_items
+            self.parsed_from = 'message'
         except Exception as e:
             print(e)
             self.exceptions.append(e)
@@ -428,33 +445,40 @@ class UploadCombo:
             container.add_item(discord.ui.TextDisplay((f'### Operation Errors\n{md_bullets(self.exceptions)}')))
             container.accent_color = COLOR_ERROR
             return container
-        header = f'{header_legends_weapons}\n-# Parsed from {self.video.filename}'
-        container.add_item(discord.ui.TextDisplay(header))
-        operations_contents = []
+        parsed_content = None
+        if self.parsed_from == 'video':
+            parsed_content = f'Parsed from "{self.video.filename}"'
+        elif self.parsed_from == 'message':
+            parsed_content = f'Parsed from "{self.message.clean_content}"'
+        header_content = f'{header_legends_weapons}\n-# {parsed_content}'
+        operation_texts = []
         if self.site_upload:
-            header = f'### {SITE_UPLOAD_EMOJI} Upload to Site'
+            operation_header = f'**{SITE_UPLOAD_EMOJI} Site:**'
+            operation_text = None
             if not self.site_upload.success:
-                status_content = 'Operation Failed'
-                exceptions_content = md_bullets(self.site_upload.exceptions)
-                text_content = f'{status_content}\n{exceptions_content}'
+                operation_status = 'Failed'
+                operation_exceptions = md_inline(self.site_upload.exceptions)
+                operation_text = f'{operation_status}\n-# {operation_exceptions}'
             else:
-                status_content = f'[Successfully uploaded to site!]({self.site_upload.url})'
-                text_content = status_content
-            text_content = f'{header}\n{text_content}'
-            operations_contents.append(text_content)
+                operation_status = f'Success!'
+                operation_link = f'[View here]({self.site_upload.url})'
+                operation_text = f'{operation_status}\n-# {operation_link}'
+            operation_text = f'{operation_header} {operation_text}'
+            operation_texts.append(operation_text)
         if self.discord_upload:
-            header = f'### {DISCORD_UPLOAD_EMOJI} Upload to Discord'
+            operation_header = f'**{DISCORD_UPLOAD_EMOJI} Discord:**'
             if self.discord_upload.exceptions:
-                status_content = 'Operation Failed'
-                exceptions_content = md_bullets(self.discord_upload.exceptions)
-                text_content = f'{status_content}\n{exceptions_content}'
+                operation_status = 'Failed'
+                operation_exceptions = md_inline(self.discord_upload.exceptions)
+                operation_text = f'{operation_status}\n-# {operation_exceptions}'
             else:
-                status_content = 'Successfully uploaded to discord!'
-                jump_url_content = ' | '.join([f'[{message.channel.name}]({message.jump_url})' for message in self.discord_upload.messages])
-                text_content = f'{status_content}\n-# {jump_url_content}'
-            text_content = f'{header}\n{text_content}'
-            operations_contents.append(text_content)
-        container.add_item(discord.ui.TextDisplay('\n'.join(operations_contents)))
+                operation_status = 'Success!'
+                operation_links = md_inline([message.channel.mention for message in self.discord_upload.messages])
+                operation_text = f'{operation_status}\n-# {operation_links}'
+            operation_text = f'{operation_header} {operation_text}'
+            operation_texts.append(operation_text)
+        operation_content = '\n\n'.join(operation_texts)
+        container.add_item(discord.ui.TextDisplay(f'{header_content}\n\n{operation_content}'))
         container.accent_color = COLOR_BASE
         return container
 
@@ -522,6 +546,7 @@ class UploadManager:
         self.users = self.get_users()
         self.combos = self.get_combos()
         self.notices = []
+        self.can_parse_from_message = len(self.videos) == 1
         self.operation_message = None
         self.loading_view = None
 
@@ -633,17 +658,18 @@ async def upload(interaction: discord.Interaction, message: discord.Message):
 class SearchComboView(discord.ui.LayoutView):
     navigation = discord.ui.ActionRow()
 
-    def __init__(self, combos: list[SearchCombo], message: discord.InteractionMessage=None):
+    def __init__(self, manager, message: discord.InteractionMessage=None):
         super().__init__(timeout=900)
-        self.combos = combos
-        self.length = len(combos)
+        self.manager = manager
+        self.combos = self.manager.combos
+        self.length = len(self.combos)
         self.index = 0
         self.link_button = None
         self.render()
         self.message = message
 
     async def on_timeout(self):
-        if self.message is None:
+        if self.manager.operation_message is None:
             return
 
         self.clear_items()
@@ -651,7 +677,7 @@ class SearchComboView(discord.ui.LayoutView):
             discord.ui.TextDisplay('### This ineraction has timed out. Please request another.')
         )
         self.add_item(container)
-        await self.message.edit(view=self)
+        await self.manager.operation_message.edit(view=self)
 
     @property
     def combo(self):
@@ -773,7 +799,7 @@ class SearchManager:
             view = ErrorView(self.exceptions)
             return view
 
-        view = SearchComboView(self.combos)
+        view = SearchComboView(self)
         return view
 
 
