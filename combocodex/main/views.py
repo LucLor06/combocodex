@@ -13,6 +13,7 @@ from django.views.generic import UpdateView, DeleteView
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.core.exceptions import ValidationError
 import random
+from textwrap import dedent
 
 class StaffRequiredMixin(UserPassesTestMixin):
     def test_func(self):
@@ -35,22 +36,23 @@ def bot_privacy(request):
     return render(request, 'bot_privacy.html')
 
 def robots_txt(request):
-    content = """
-    User-agent: Twitterbot
-    Allow: /
+    content = dedent("""\
+        User-agent: Twitterbot
+        Allow: /
 
-    User-agent: *
-    Disallow: /admin/
-    Disallow: /api/
-    Disallow: /login/
-    Disallow: /register/
-    Disallow: /media/
-    Disallow: /combos/
-    Allow: /combos/search/
-    Allow: /combos/submit/
-    Allow: /
-    """
-    return HttpResponse(content, content_type='text/plain')
+        User-agent: *
+        Disallow: /admin/
+        Disallow: /api/
+        Disallow: /login/
+        Disallow: /register/
+        Disallow: /media/
+        Disallow: /combos/
+        Allow: /combos/search/$
+        Allow: /combos/submit/
+        Allow: /
+    """)
+
+    return HttpResponse(content, content_type="text/plain")
 
 def combos_increment_view(request, pk):
     combo = get_object_or_404(Combo, pk=pk)

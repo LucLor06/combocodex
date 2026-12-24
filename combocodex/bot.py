@@ -272,9 +272,9 @@ def parse_legends_weapons(string: str, content_type='video'):
 
 
 class SiteUploadResult:
-    def __init__(self, combo, response=None, exceptions=[]):
+    def __init__(self, combo, response=None, exceptions=None):
         self.combo = combo
-        self.exceptions = exceptions
+        self.exceptions = exceptions if exceptions is not None else []
         self.response = response
         self.url = None
 
@@ -766,9 +766,10 @@ class SearchManager:
         self.combos = None
 
     async def start(self):
-        self.loading_view = LoadingView('Searching for combos', 'Please wait a moment. This may take a while depending on the amount of results...')
+        self.loading_view = LoadingView('Searching for combos', 'Please wait...')
         response = await self.interaction.response.send_message(view=self.loading_view)
-        self.operation_message = response.resource
+        message = response.resource
+        self.operation_message = message.channel.get_partial_message(message.id)
 
     async def search(self):
         try:
@@ -836,7 +837,8 @@ class RandomManager:
     async def start(self):
         self.loading_view = LoadingView('Getting random combo(s)', 'Please wait a moment. This may take a while depending on the amount of results...')
         response = await self.interaction.response.send_message(view=self.loading_view)
-        self.operation_message = response.resource
+        message = response.resource
+        self.operation_message = message.channel.get_partial_message(message.id)
 
     async def random(self):
         try:
@@ -867,7 +869,7 @@ class RandomManager:
             view = ErrorView(self.exceptions)
             return view
 
-        view = SearchComboView(self.combos)
+        view = SearchComboView(self)
         return view
 
 @bot.tree.command(name='random', description='Get random combos from ComboCodex')

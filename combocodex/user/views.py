@@ -156,12 +156,13 @@ def search(request):
 
 def leaderboard(request):
     ordering = request.GET.get('order_by', '-total')
+    users = User.objects.annotate(total_views=Sum('combos__views', distinct=True))
     if ordering == '-total':
-        users = User.objects.annotate(total=(Count('combos') + Count('combos__request') + Count('combos__daily_challenge', distinct=True)))
+        users = users.annotate(total=((Count('combos') * 1) + (Count('combos__request') * 2) + (Count('combos__daily_challenge', distinct=True) * 3)))
     elif ordering == '-completed_requests':
-        users = User.objects.annotate(completed_requests=Count('combos__request'))
+        users = users.annotate(completed_requests=Count('combos__request'))
     elif ordering == '-daily_challenges':
-        users = User.objects.annotate(daily_challenges=Count('combos__daily_challege', distinct=True))
+        users = users.annotate(daily_challenges=Count('combos__daily_challege', distinct=True))
     users = users.order_by(ordering)
     context = {'users': users[:20]}
     return render(request, 'leaderboard.html', context)
