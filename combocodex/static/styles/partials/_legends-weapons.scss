@@ -4,7 +4,7 @@
     gap: .5rem;
 }
 
-@container (width <= 825px) {
+@container main (width <= 825px) {
     .legends, .weapons {
         justify-content: center;
     }

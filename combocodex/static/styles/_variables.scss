@@ -12,8 +12,8 @@ $color-text: #ffffff;
 $color-success: #91db69;
 $color-error: #b33831;
 
-$size-icon-md: clamp(3rem, 4vw, 6rem);
-$size-icon-sm: clamp(2.25rem, 3vw, 5rem);
-$size-icon-xs: clamp(2rem, 2.25vw, 4rem);
-$size-icon-xxs: clamp(1.75rem, 2vw, 3.5rem);
-$size-icon-lg: clamp(4rem, 5vw, 7rem);
+$size-icon-lg:  clamp(4rem, 7.143cqw, 7rem);
+$size-icon-md:  clamp(3rem, 5.714cqw, 6rem);
+$size-icon-sm:  clamp(2.25rem, 4.286cqw, 5rem);
+$size-icon-xs:  clamp(2rem, 3.214cqw, 4rem);
+$size-icon-xxs: clamp(1.75rem, 2.857cqw, 3.5rem);

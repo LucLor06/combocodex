@@ -62,7 +62,7 @@ nav {
     height: 100%;
     width: clamp(320px, 20%, 600px);
     z-index: 3;
-    padding-top: $font-size-xl;
+    padding-top: $font-size-lg;
     top: 0;
     left: 0;
     background-color: rgba(0, 0, 0, 0.9);
@@ -79,13 +79,14 @@ nav {
     justify-content: center;
     flex-flow: row wrap;
     gap: .5rem;
+    margin-top: 1rem;
 
     a {
         margin: 0;
         z-index: 3;
         display: block;
-        width: $size-icon-xs;
-        height: $size-icon-xs;
+        width: clamp(2rem, 2vw, 2.5rem);
+        height: clamp(2rem, 2vw, 2.5rem);
 
         svg {
             opacity: 0.75;
@@ -104,7 +105,7 @@ nav {
 }
 
 .nav__main {
-    margin-top: 2vw;
+    margin-top: 1rem;
 
     hr {
         margin: .5rem auto;

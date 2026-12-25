@@ -41,7 +41,7 @@
     }
 }
 
-@container (width <= 1000px) {
+@container main (width <= 1000px) {
     .home-hero {
         flex-direction: column;
         gap: 2rem;
