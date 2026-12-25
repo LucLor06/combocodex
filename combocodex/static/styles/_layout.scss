@@ -60,7 +60,7 @@ section {
 
 .section-content {
     margin-inline: auto;
-    width: clamp(340px, 70%, 1200px);
+    width: clamp(340px, 70%, 1600px);
 
     display: flex;
     flex-direction: column;
@@ -68,7 +68,7 @@ section {
 }
 
 .section-header {
-    width: clamp(340px, 70%, 1200px);
+    width: clamp(340px, 70%, 1600px);
     margin-inline: auto;
 
     h2 {

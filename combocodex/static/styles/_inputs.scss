@@ -9,7 +9,7 @@ button, input[type='submit'], .button {
     justify-content: center;
     width: fit-content;
     align-items: center;
-    padding: clamp(.5rem, .75vw, .75vw);
+    padding: clamp(.5rem, .75vw, .7em);
     border: none;
     gap: .5rem;
     background-color: var(--color-secondary);
@@ -102,7 +102,7 @@ label.button:has(input:is([type='checkbox'], [type='radio']):not(:checked)) {
 
 .button--secondary {
     background-color: transparent;
-    
+
     p, span {
         color: var(--color-secondary);
     }

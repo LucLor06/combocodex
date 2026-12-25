@@ -1,10 +1,9 @@
 .combos {
+    --combo-gap: 1.5rem;
+
     display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(#{'min(100%, 390px)'}, 1fr)
-    );
-    gap: 1.5rem;
+    gap: var(--combo-gap);
+    grid-template-columns: unquote("repeat(auto-fill, minmax(min(100%, max(390px, calc((100% - var(--combo-gap)) / 2))), 1fr))");
     align-items: start;
 
     .combo {
@@ -21,7 +20,7 @@
     border-radius: .5rem;
     overflow-y: hidden;
     margin-inline: auto;
-    width: clamp(320px, 60%, 1200px);
+    width: clamp(320px, 60%, 1600px);
     overflow-x: visible;
     overflow-y: clip;
 
