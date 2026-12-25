@@ -26,102 +26,75 @@ Combos | Search
     <div class="section-content">
         <p>Click on a legend/weapon to add them to your query. <b>Nothing is required.</b></p>
         <div class="legends" _="
-        init
-            set global legendCount to 0
-        end
-        behavior LegendAdd
-            on click
-                set legend to me.cloneNode(true)
-                set legend's @_ to 'install LegendRemove'
-                put legend at the end of #legend-weapon__pair-one
-                increment global legendCount
-                trigger legendcountchanged
-            end
-        end
-        behavior LegendRemove
-            on click
-                decrement global legendCount
-                trigger legendcountchanged
-                remove me
-            end
-        end
-        on legendcountchanged from document
-            if legendCount >= 2
-                add .disabled to .legend in .legends
-            else
-                remove .disabled from .legend in .legends
-            end
+        on click in .legend
+            set legend to it.cloneNode(true)
+            put legend at the start of #legend-weapon__pair-legends
         end">
             {% for legend in legends %}
-            <div class="legend" _="install LegendAdd">
+            <div class="legend">
                 <img draggable="false" src="{{ legend.icon }}">
                 <input type="hidden" name='legend' value="{{ legend.id }}">
             </div>
             {% endfor %}
         </div>
         <div class="weapons" _="
-        init
-            set global weaponCount to 0
-        end
-        behavior WeaponAdd
-            on click
-                set weapon to me.cloneNode(true)
-                set weapon's @_ to 'install WeaponRemove'
-                put weapon at the end of #legend-weapon__pair-two
-                increment global weaponCount
-                trigger weaponcountchanged
-            end
-        end
-        behavior WeaponRemove
-            on click
-                decrement global weaponCount
-                trigger weaponcountchanged
-                remove me
-            end
-        end
-        on weaponcountchanged from document
-            if weaponCount >= 2
-                add .disabled to .weapon in .weapons
-            else
-                remove .disabled from .weapon in .weapons
-            end
+        on click in .weapon
+            set weapon to it.cloneNode(true)
+            put weapon at the start of #legend-weapon__pair-weapons
         end">
             {% for weapon in weapons %}
-            <div class="weapon" _="install WeaponAdd">
+            <div class="weapon">
                 <img draggable="false" src="{{ weapon.icon }}">
                 <input type="hidden" name='weapon' value="{{ weapon.id }}">
             </div>
             {% endfor %}
         </div>
-        <form autocomplete="off" class="submit-search-form combos-search__form" id="combos-search__form" hx-get="{% url 'combos-search' %}" hx-target="#combos-search__found" hx-push-url="true" hx-history="false" hx-indicator="*:has( > .loader)">
+        <form autocomplete="off" class="submit-search-form combos-search__form" id="combos-search__form" hx-trigger="submit, filters:changed delay:500ms" hx-get="{% url 'combos-search' %}" hx-target="#combos-search__found" hx-push-url="true" hx-history="false" hx-indicator="*:has( > .loader)">
             {% if request.GET.patch %}
             <input type="hidden" name="patch" value="{{ request.GET.patch }}">
             {% endif %}
             <div class="combos-search__form__container">
                 <div>
                     <div class="legend-weapon__pairs">
-                        <div class="legend-weapon__pair" id="legend-weapon__pair-one">
+                        <div class="legend-weapon__pair" id="legend-weapon__pair-legends" _="
+                        when the length of .legend in me changes
+                            if it is greater than or equal to 2
+                                add .disabled to .legends
+                            else
+                                remove .disabled from .legends
+                            end
+                            if :initialized
+                                send filters:changed to the closest <form/>
+                            end
+                            set :initialized to true
+                        end
+                        on click in .legend
+                            remove it
+                        end">
                             {% for legend in selected_legends %}
-                            <div class="legend" _="
-                            install LegendRemove
-                            init
-                                increment global legendCount
-                                trigger legendcountchanged
-                            end">
+                            <div class="legend">
                                 <img draggable="false" src="{{ legend.icon }}">
                                 <input type="hidden" name='legend' value="{{ legend.id }}">
                             </div>
                             {% endfor %}
                         </div>
-                        <div class="legend-weapon__pair" id="legend-weapon__pair-two">
-                            {% for weapon in selected_weapons %}
-                            <div class="weapon" _="
-                            install WeaponRemove
-                            init
-                                increment global weaponCount
-                                trigger weaponcountchanged
+                        <div class="legend-weapon__pair" id="legend-weapon__pair-weapons" _="
+                        when the length of .weapon in me changes
+                            if it is greater than or equal to 2
+                                add .disabled to .weapons
+                            else
+                                remove .disabled from .weapons
                             end
-                            ">
+                            if :initialized
+                                send filters:changed to the closest <form/>
+                            end
+                            set :initialized to true
+                        end
+                        on click in .weapon
+                            remove it
+                        end">
+                            {% for weapon in selected_weapons %}
+                            <div class="weapon">
                                 <img draggable="false" src="{{ weapon.icon }}">
                                 <input type="hidden" name='weapon' value="{{ weapon.id }}">
                             </div>
@@ -134,13 +107,6 @@ Combos | Search
                                     remove it
                                     get .weapon in .legend-weapon__pair
                                     remove it
-                                    remove .disabled from .weapons
-                                    remove .disabled from .legends
-                                    set global legendCount to 0
-                                    set global weaponCount to 0
-                                    trigger legendcountchanged
-                                    trigger weaponcountchanged
-                                    trigger submit on the closest parent <form/>
                                 end"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
                             </div>
                         </div>
@@ -245,6 +211,7 @@ Combos | Search
                                 else
                                     remove .hidden from me
                                 end
+                                send filters:changed to the closest <form/>
                             end">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
                                 <span>Add user</span>
